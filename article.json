@@ -7,7 +7,7 @@
   "scope": "The run recomputes partial correlations and intervals from aggregate statistics, checks the array mapping and retains the original age exclusions. Raw sequencing, array normalization and individual sample joins are outside this release.",
   "next": "Collect absolute cell counts and independent measures of cell state to separate cell numbers from RNA per cell.",
   "field": "Hematology · Transcriptomics",
-  "lead": "A lymphocyte RNA score tracks same-draw blood composition.",
+  "lead": "The lymphocyte RNA score tracked blood composition at the same draw. The clinical ratio has the lymphocyte fraction in its denominator. This positive control is verified from aggregate statistics.",
   "question": "Prior analyses connected blood RNA with the neutrophil-to-lymphocyte ratio (NLR) in both cohorts. Does a fixed lymphocyte panel retain an association beyond neutrophil RNA?",
   "method": "We used same-draw data from Austin emergency-department patients and Vancouver heart-failure clinics. We estimated the partial correlation of a six-gene lymphocyte score with log₂ NLR, adjusting for a three-gene neutrophil score, age and sex. Six Austin participants with age coded “90+” were excluded. The Vancouver GEO record uses GPL11532. The processing description in Shannon et al. also mentions GPL6244.",
   "results": "Adjusted correlations with the log₂ neutrophil-to-lymphocyte ratio were −0.769 in Austin (132 of 138) and −0.440 in Vancouver (197 of 197). Both upper 95% limits were below −0.10. The model adjusted for age, sex and a neutrophil RNA score.",

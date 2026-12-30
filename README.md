@@ -1,6 +1,6 @@
 # What does a blood RNA panel tell us about cell balance?
 
-A lymphocyte RNA score tracks same-draw blood composition.
+The lymphocyte RNA score tracked blood composition at the same draw. The clinical ratio has the lymphocyte fraction in its denominator. This positive control is verified from aggregate statistics.
 
 [Interactive article](https://synthoryai.github.io/blood-rna-cell-balance/) · [Methods and decisions](METHODS.md) · [Full verification runs](https://github.com/synthoryai/blood-rna-cell-balance/actions/workflows/verify.yml) · [CSV](docs/estimates.csv) · [JSON](docs/evidence.json)
 
@@ -18,7 +18,7 @@ The lymphocyte fraction is the denominator of the clinical ratio. A greater frac
 
 The run recomputes partial correlations and intervals from aggregate statistics, checks the array mapping and retains the original age exclusions. Raw sequencing, array normalization and individual sample joins are outside this release.
 
-The starting inputs are Frozen cohort cross-products and public GPL11532 annotation. [Manifest](inputs.json) · [Reference answers](expected.json) · [Study implementation](study.py)
+Inputs include frozen cohort cross-products and public GPL11532 annotation. [Manifest](inputs.json) · [Reference answers](expected.json) · [Study implementation](study.py)
 
 Use 64-bit CPython 3.13.5. The example below uses Windows PowerShell.
 
