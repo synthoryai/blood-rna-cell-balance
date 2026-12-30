@@ -1,0 +1,94 @@
+{
+  "repo": "blood-rna-cell-balance",
+  "title": "What does a blood RNA panel tell us about cell balance?",
+  "units": "132 Austin and 197 Vancouver observations",
+  "level": "Aggregate-statistic reproduction",
+  "source": "Frozen cohort cross-products and public GPL11532 annotation",
+  "scope": "The run recomputes partial correlations and intervals from aggregate statistics, checks the array mapping and retains the original age exclusions. Raw sequencing, array normalization and individual sample joins are outside this release.",
+  "next": "Collect absolute cell counts and independent measures of cell state to separate cell numbers from RNA per cell.",
+  "field": "Hematology · Transcriptomics",
+  "lead": "A lymphocyte RNA score tracks same-draw blood composition.",
+  "question": "Prior analyses connected blood RNA with the neutrophil-to-lymphocyte ratio (NLR) in both cohorts. Does a fixed lymphocyte panel retain an association beyond neutrophil RNA?",
+  "method": "We used same-draw data from Austin emergency-department patients and Vancouver heart-failure clinics. We estimated the partial correlation of a six-gene lymphocyte score with log₂ NLR, adjusting for a three-gene neutrophil score, age and sex. Six Austin participants with age coded “90+” were excluded. The Vancouver GEO record uses GPL11532. The processing description in Shannon et al. also mentions GPL6244.",
+  "results": "Adjusted correlations with the log₂ neutrophil-to-lymphocyte ratio were −0.769 in Austin (132 of 138) and −0.440 in Vancouver (197 of 197). Both upper 95% limits were below −0.10. The model adjusted for age, sex and a neutrophil RNA score.",
+  "limit": "The lymphocyte fraction is the denominator of the clinical ratio. A greater fraction can raise the RNA score and lower the ratio. This is a useful positive control. It provides no calibration of absolute cell counts, cell state or future risk. Related associations were previously described.",
+  "checks": "With the same adjustment, correlations with the log lymphocyte fraction alone were +0.772 and +0.474. Those with the log neutrophil fraction were −0.627 and −0.183. These are consistent with composition contributing to the result.",
+  "refs": [
+    [
+      "O’Connell et al. · leukocyte composition and whole-blood RNA variation",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10872590/"
+    ],
+    [
+      "Wan et al. · NLR-associated transcription in chronic heart failure",
+      "https://pubmed.ncbi.nlm.nih.gov/29901123/"
+    ],
+    [
+      "PRJNA949611 · Austin blood RNA-seq",
+      "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA949611"
+    ],
+    [
+      "Shannon et al. · whole-blood gene expression in chronic heart failure",
+      "https://doi.org/10.1186/s12864-016-3460-1"
+    ],
+    [
+      "GSE77343 · Vancouver · heart failure clinic, GPL11532 array annotation",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77343"
+    ],
+    [
+      "Becht et al. · MCP-counter marker signatures",
+      "https://doi.org/10.1186/s13059-016-1070-5"
+    ]
+  ],
+  "figures": [
+    {
+      "tab": "Blood ratio",
+      "title": "Partial correlation with the log ratio",
+      "caption": "Higher lymphocyte score versus log₂ neutrophil-to-lymphocyte ratio, adjusting for neutrophil RNA, age and sex. Fisher 95% intervals.",
+      "axis": "Adjusted r",
+      "digits": 3,
+      "rows": [
+        [
+          "Austin · 132",
+          "austin/adjusted_r",
+          "austin/r_low",
+          "austin/r_high"
+        ],
+        [
+          "Vancouver · 197",
+          "vancouver/adjusted_r",
+          "vancouver/r_low",
+          "vancouver/r_high"
+        ]
+      ],
+      "threshold": -0.1,
+      "threshold_label": "Upper limit criterion"
+    },
+    {
+      "tab": "Components",
+      "title": "Associations with each fraction",
+      "caption": "Exploratory partial correlations of the RNA score with log₂ fractions, holding the same covariates fixed.",
+      "axis": "Adjusted r",
+      "digits": 3,
+      "rows": [
+        [
+          "Austin · lymphocyte",
+          "austin/log_lymphocyte_r"
+        ],
+        [
+          "Austin · neutrophil",
+          "austin/log_neutrophil_r"
+        ],
+        [
+          "Vancouver · lymphocyte",
+          "vancouver/log_lymphocyte_r"
+        ],
+        [
+          "Vancouver · neutrophil",
+          "vancouver/log_neutrophil_r"
+        ]
+      ]
+    }
+  ],
+  "absolute": 1e-10,
+  "relative": 0
+}

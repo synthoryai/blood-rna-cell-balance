@@ -1,0 +1,15 @@
+{
+  "GPL11532.annot.gz": {
+    "bytes": 5643604,
+    "sha256": "37b8fcd75b056d119998c1c05fc5948462ced6324a47bc3680a7b10b948381f1",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL11nnn/GPL11532/annot/GPL11532.annot.gz"
+  },
+  "austin.json": {
+    "bytes": 4839,
+    "sha256": "3e9af50fe4ad292d0fc06fb059beb7c4e7ce0765ff7704140976ea6ce9f8a17f"
+  },
+  "vancouver.json": {
+    "bytes": 4835,
+    "sha256": "1b0478696d8aef9b20b22e3b922220e4d53151e56311553c4c142b54bf1aca67"
+  }
+}

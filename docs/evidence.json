@@ -1,0 +1,34 @@
+{
+  "austin": {
+    "adjusted_r": -0.769188117455746,
+    "age_top_coded": 6,
+    "enrolled": 138,
+    "log_lymphocyte_r": 0.7717694720959463,
+    "log_neutrophil_r": -0.627461976385641,
+    "n": 132,
+    "partial_r_squared": 0.591650360035114,
+    "r_high": -0.687779158369794,
+    "r_low": -0.831489679686719,
+    "theta": 0.769188117455746,
+    "theta_high": 0.831489679686719,
+    "theta_low": 0.687779158369794,
+    "threshold": "cleared"
+  },
+  "decision": "Supported",
+  "mapped_markers": 9,
+  "vancouver": {
+    "adjusted_r": -0.439958867624882,
+    "age_top_coded": 0,
+    "enrolled": 197,
+    "log_lymphocyte_r": 0.47405553943423945,
+    "log_neutrophil_r": -0.1825352224606064,
+    "n": 197,
+    "partial_r_squared": 0.193563805201769,
+    "r_high": -0.318845816219912,
+    "r_low": -0.54693514009389,
+    "theta": 0.439958867624882,
+    "theta_high": 0.54693514009389,
+    "theta_low": 0.318845816219912,
+    "threshold": "cleared"
+  }
+}

@@ -1,0 +1,26 @@
+# Whole-blood RNA and same-draw leukocyte composition
+
+## Population and evidence
+
+One record represents one adult at one draw. The internal plan of 25 December 2026 specified a common panel, within-cohort adjustment and a two-cohort decision. Published aggregate results were already known. This secondary analysis is a composition benchmark.
+
+* **Austin.** [PRJNA949611](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA949611) links 138 sequencing runs to BioSamples from emergency-department draws before treatment during that encounter. Use the neutrophil and lymphocyte fractions. Six ages were reported as “90+” and excluded under the numeric-age rule. All 138 runs passed five million assigned fragments and all nine genes were detected in every run, above the planned 80% minimum. The remaining 132 donors had complete fields. [O’Connell et al.](https://pubmed.ncbi.nlm.nih.gov/37730167/) previously demonstrated large effects of leukocyte composition on whole-blood RNA.
+* **Vancouver.** All 197 [GSE77343](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77343) participants had complete arrays and same-record clinical differential fractions at outpatient heart-failure enrollment. [Shannon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5219701/) describe Human Gene 1.1 ST while citing GPL6244. The GEO series specifies [GPL11532](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL11532), consistent with all 197 archived HuGene-1_1-st-v1 chip checks. We use the latter mapping. [Wan et al.](https://www.spandidos-publications.com/10.3892/mmr.2018.9132) previously analyzed NLR-associated expression in this cohort.
+
+## Frozen features
+
+Austin processing used HISAT2 2.2.1, [GENCODE 49](https://www.gencodegenes.org/human/release_49.html) and featureCounts 2.0.6 with paired reverse-strand exon-to-gene counting, both mates aligned, primary alignments, MAPQ ≥10, excluding chimeric pairs, multimapping and multi-gene overlaps. Expression was log₂(10⁶ × gene fragments / all assigned fragments + 0.5). Vancouver used joint core RMA across 197 arrays with oligo 1.78.0 and pd.hugene.1.1.st.v1 3.14.1. Each assay was analyzed separately.
+
+The neutrophil score averages CEACAM3, CXCR2 and CYP4F3. The lymphocyte score averages six markers with equal weights, CD3D and CD3G for T cells, CD79A and MS4A1 for B cells, NCR1 and SH2D1B for NK cells. Lineage assignments come from [Becht et al.](https://doi.org/10.1186/s13059-016-1070-5) and the [pinned marker list](https://github.com/ebecht/MCPcounter/blob/6b85a671cfa8385798cea6147b6613a172e47ff5/Signatures/genes.txt). Python downloads the [platform annotation](https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL11nnn/GPL11532/annot/GPL11532.annot.gz), checks its hash and requires one exact symbol and Gene ID match per frozen cluster in [study.py](study.py).
+
+## Reproduced calculation
+
+The release starts at **aggregate centered cross-products**. The JSON inputs retain enrollment, exclusions, variable names and one 13 × 13 matrix per cohort. For complete donors form columns of age, a binary sex indicator, nine log-expression measurements and log₂ clinical neutrophil and lymphocyte fractions, both in (0, 1]. Subtract each column mean and sum outer products across donors. There are no donor records or linkage keys. Raw processing, donor matching, exclusions, assay coverage and construction of these matrices are upstream. The public run cannot verify those steps.
+
+Transform each matrix G to WᵀGW using the panel averages, adjustment terms and clinical contrasts. Log₂ NLR is the difference of the log fractions without pseudocounts. Centering accounts for the intercept. Partition into control block A (age, sex, neutrophil score), control-to-response block B and response block D (lymphocyte score, two log fractions and log NLR). Residual cross-products equal D − Bᵀ A⁻¹ B. Divide off-diagonals by the square root of the corresponding diagonal product. [Tests](test_study.py) compare this with direct least-squares residuals on synthetic data.
+
+The primary adjusted r is for lymphocyte RNA versus log₂ NLR. The frozen signed effect θ = −r is positive in the predicted direction. Its two-sided pointwise 95% limits are tanh(atanh(θ) ± Φ⁻¹(0.975) / √(n − 6)). Partial R² = θ² gives the proportion of baseline residual variation explained in sample. With at least 127 donors per cohort, support requires both lower limits above +0.10. An upper limit below +0.10 in either cohort weakens the prediction. Other estimable outcomes, including a missed sample floor, are inconclusive. The [reference effects](expected.json) come from original individual-level fits checked against nested-model t statistics. Separate fraction correlations are retrospective.
+
+## Scope
+
+Adjusted correlations of −0.769 and −0.440 both meet the rule. More lymphocytes can increase the RNA score and lower the ratio through its denominator. The positive associations with log lymphocyte fraction alone (+0.772 and +0.474) fit this explanation. Recruitment and platform vary together. A stronger test requires absolute counts and independently measured cell states. The data cannot identify regulation within cells or predict later clinical outcomes. Source data remain subject to [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/).
